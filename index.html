@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node Group - Presentations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #060c14;
+            --surface: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --primary: #00ce7e;
+            --text: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.6);
+        }
+
+        body, html {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden; /* strictly no scroll */
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Animated Background Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            animation: float 12s infinite ease-in-out alternate;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .orb-1 {
+            width: 50vw;
+            height: 50vw;
+            max-width: 600px;
+            max-height: 600px;
+            background: #115c5b;
+            top: -10vh;
+            left: -10vw;
+            animation-delay: 0s;
+        }
+        .orb-2 {
+            width: 40vw;
+            height: 40vw;
+            max-width: 500px;
+            max-height: 500px;
+            background: #00ce7e;
+            bottom: -10vh;
+            right: -5vw;
+            animation-delay: -6s;
+            opacity: 0.15;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 30px) scale(1.05); }
+        }
+
+        /* Layout Container */
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            /* Flex to fit available height gracefully */
+            max-height: 100vh;
+            justify-content: center;
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            animation: fadeDown 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-text {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 64px);
+            line-height: 1.1;
+            font-weight: 400;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--primary);
+        }
+
+        p.subtitle {
+            font-size: clamp(16px, 2vw, 18px);
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .versions-grid {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 24px;
+            perspective: 1000px;
+        }
+
+        .version-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px 32px;
+            width: 100%;
+            max-width: 340px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .version-card:nth-child(1) { animation-delay: 0.1s; }
+        .version-card:nth-child(2) { animation-delay: 0.2s; }
+        .version-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px) rotateX(-10deg); }
+            to { opacity: 1; transform: translateY(0) rotateX(0); }
+        }
+
+        .version-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 100%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, transparent 100%);
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .version-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(0, 206, 126, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 60px rgba(0, 206, 126, 0.15);
+        }
+
+        .version-card:hover::before { opacity: 1; }
+
+        .card-badge {
+            background: rgba(0, 206, 126, 0.15);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .card-badge.alt {
+            color: #a8b2d1;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .card-title {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-top: 8px;
+        }
+
+        .card-desc {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .card-arrow {
+            margin-top: 20px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .version-card:hover .card-arrow {
+            background: var(--primary);
+            color: #060c14;
+            transform: rotate(-45deg) scale(1.1);
+        }
+
+        .card-arrow svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Scaling for different screen sizes to prevent scrolling while keeping layout intact */
+        @media (max-width: 1024px) {
+            .versions-grid {
+                gap: 16px;
+            }
+            .version-card {
+                padding: 30px 24px;
+            }
+            .card-title {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .container {
+                gap: 30px;
+                transform: scale(0.9);
+                transform-origin: center;
+            }
+            .versions-grid {
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+            }
+            .version-card {
+                width: 100%;
+                max-width: 400px;
+                padding: 24px;
+                flex-direction: row;
+                text-align: left;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .version-card-content {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .card-desc { display: none; } /* Hide description on very small screens to fit */
+            .card-title { font-size: 24px; margin-top: 0; }
+            .card-badge { margin-bottom: 0; }
+            .card-arrow { margin-top: 0; flex-shrink: 0; }
+            
+            h1 { font-size: 32px; }
+            p.subtitle { font-size: 14px; }
+        }
+        
+        @media (max-height: 700px) and (min-width: 801px) {
+            .container { transform: scale(0.8); transform-origin: center top; margin-top: 5vh; }
+        }
+        @media (max-height: 550px) {
+            .container { transform: scale(0.65); transform-origin: center top; margin-top: 5vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="container">
+        <div class="header-content">
+            <div class="logo-text">Node Group Consult</div>
+            <h1>Website <em>Presentations</em></h1>
+            <p class="subtitle">Welcome to the staging environment. Please select a design variation below to explore different visual identities and structural directions for the new platform.</p>
+        </div>
+
+        <div class="versions-grid">
+            <!-- V3 -->
+            <a href="v3.html" class="version-card">
+                <div class="version-card-content">
+                    <div class="card-badge">Top Pick</div>
+                    <div class="card-title">Variation 1</div>
+                    <p class="card-desc">A premium, dark-themed experience with dynamic particle backgrounds and elegant 3D floating elements.</p>
+                </div>
+                <div class="card-arrow">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </a>
+
+            <!-- V1 -->
+            <a href="v1.html" class="version-card">
+                <div class="version-card-content">
+                    <div class="card-badge alt">Alternative</div>
+                    <div class="card-title">Variation 2</div>
+                    <p class="card-desc">A highly creative, high-contrast light mode approach featuring a modern floating navigation pill.</p>
+                </div>
+                <div class="card-arrow">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </a>
+
+            <!-- V2 -->
+            <a href="v2.html" class="version-card">
+                <div class="version-card-content">
+                    <div class="card-badge alt">Alternative</div>
+                    <div class="card-title">Variation 3</div>
+                    <p class="card-desc">A clean, traditional corporate layout focusing on strong typography and structured, balanced grids.</p>
+                </div>
+                <div class="card-arrow">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

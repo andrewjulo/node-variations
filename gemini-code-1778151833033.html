@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node Group - Precise Replication</title>
+    <style>
+        :root {
+            --soft-teal: #d9efed;
+            --deep-navy: #001d3d;
+            --node-green: #00a859;
+            --text-dark: #1a3a34;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        /* The main rounded container wrapper */
+        .card-frame {
+            position: relative;
+            width: 1000px;
+            height: 500px;
+            background-color: var(--soft-teal);
+            border-radius: 24px;
+            overflow: hidden;
+            /* Clips the canvas to the container */
+            display: flex;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        /* The Dark Blue Angled Shape on the Right */
+        .right-bg-shape {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background-color: var(--deep-navy);
+            /* This creates the slanted "V" cut look from your image */
+            clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+            z-index: 1;
+        }
+
+        /* The Moving Nodes (Canvas) */
+        #nodeCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.5;
+        }
+
+        /* The Person (Centered and Layered) */
+        .person-img {
+            position: absolute;
+            bottom: -10px;
+            /* Slight offset to look grounded */
+            left: 50%;
+            transform: translateX(-50%);
+            height: 95%;
+            z-index: 3;
+            /* Above background, below floating cards */
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+        }
+
+        /* Left Side Content Area */
+        .left-content {
+            position: relative;
+            z-index: 2;
+            width: 45%;
+            padding: 50px;
+        }
+
+        .headline h1 {
+            color: var(--text-dark);
+            font-size: 36px;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .headline p {
+            color: #444;
+            font-size: 18px;
+            margin: 8px 0 30px 0;
+        }
+
+        /* Stats Card with Chart */
+        .stats-container {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(5px);
+            border: 1px solid white;
+            border-radius: 16px;
+            padding: 20px;
+            width: 300px;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            height: 80px;
+            margin-top: 15px;
+        }
+
+        .bar {
+            width: 18px;
+            border-radius: 4px;
+            background: #a8d5c9;
+            transition: height 0.3s;
+        }
+
+        .bar.active {
+            background: var(--node-green);
+        }
+
+        /* Right Side Info Cards */
+        .right-content {
+            position: absolute;
+            right: 40px;
+            top: 0;
+            height: 100%;
+            width: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 15px;
+            z-index: 4;
+            /* Top layer */
+        }
+
+        .info-bubble {
+            background: white;
+            padding: 16px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-bubble h4 {
+            margin: 0;
+            font-size: 16px;
+            color: #111;
+        }
+
+        .info-bubble p {
+            margin: 4px 0 0;
+            font-size: 12px;
+            color: #555;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card-frame">
+        <div class="right-bg-shape">
+            <canvas id="nodeCanvas"></canvas>
+        </div>
+
+        <div class="left-content">
+            <div class="headline">
+                <h1>Africa-focused</h1>
+                <p>Strategic Partnerships</p>
+            </div>
+            <div class="stats-container">
+                <div style="font-size: 12px; font-weight: bold; color: #666;">Clients Served</div>
+                <div style="display:flex; align-items: baseline; gap: 8px; margin-top: 5px;">
+                    <span style="font-size: 28px; font-weight: 800;">100+</span>
+                    <span
+                        style="background: var(--node-green); color: white; padding: 2px 6px; border-radius: 4px; font-size: 11px;">+18%</span>
+                </div>
+                <div class="chart-bars">
+                    <div class="bar" style="height: 30%;"></div>
+                    <div class="bar" style="height: 50%;"></div>
+                    <div class="bar" style="height: 40%;"></div>
+                    <div class="bar" style="height: 65%;"></div>
+                    <div class="bar" style="height: 80%;" class="bar active"></div>
+                    <div class="bar" style="height: 95%; background: var(--node-green);"></div>
+                </div>
+            </div>
+        </div>
+
+        <img src="person2.png" class="person-img" alt="Professional Representative">
+
+        <div class="right-content">
+            <div class="info-bubble">
+                <h4>Rising Agency</h4>
+                <p>Award-winning <strong>+UMEAS +PR</strong></p>
+            </div>
+            <div class="info-bubble">
+                <h4>Our Markets</h4>
+                <p>Uganda, Kenya, Tanzania<br><strong>+11 Industry Awards</strong></p>
+            </div>
+            <div class="info-bubble">
+                <h4>10+ Years Excellence</h4>
+                <p>Serving Organizations That Matter Achieving Business Objectives</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('nodeCanvas');
+        const ctx = canvas.getContext('2d');
+        let dots = [];
+
+        function init() {
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight;
+            dots = [];
+            for (let i = 0; i < 35; i++) {
+                dots.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.15)";
+            ctx.fillStyle = "rgba(255, 255, 255, 0.4)";
+
+            dots.forEach((d, i) => {
+                d.x += d.vx;
+                d.y += d.vy;
+
+                if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+                if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(d.x, d.y, 2, 0, Math.PI * 2);
+                ctx.fill();
+
+                for (let j = i + 1; j < dots.length; j++) {
+                    let d2 = dots[j];
+                    let dist = Math.sqrt((d.x - d2.x) ** 2 + (d.y - d2.y) ** 2);
+                    if (dist < 150) {
+                        ctx.beginPath();
+                        ctx.lineWidth = 1 - (dist / 150);
+                        ctx.moveTo(d.x, d.y);
+                        ctx.lineTo(d2.x, d2.y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        animate();
+    </script>
+</body>
+
+</html>
