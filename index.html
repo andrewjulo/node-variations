@@ -71,12 +71,11 @@
             100% { transform: translate(30px, 30px) scale(1.05); }
         }
 
-        /* Layout Container */
         .container {
             position: relative;
             z-index: 2;
             width: 100%;
-            max-width: 1200px;
+            max-width: 1400px;
             padding: 20px 40px;
             text-align: center;
             display: flex;
@@ -132,17 +131,18 @@
             display: flex;
             justify-content: center;
             align-items: stretch;
-            gap: 24px;
+            gap: 20px;
             perspective: 1000px;
+            width: 100%;
         }
 
         .version-card {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 24px;
-            padding: 40px 32px;
-            width: 100%;
-            max-width: 340px;
+            padding: 30px 20px;
+            flex: 1;
+            min-width: 0;
             text-decoration: none;
             color: var(--text);
             transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
@@ -341,6 +341,18 @@
                     <div class="card-badge alt">Alternative</div>
                     <div class="card-title">Variation 3</div>
                     <p class="card-desc">A clean, traditional corporate layout focusing on strong typography and structured, balanced grids.</p>
+                </div>
+                <div class="card-arrow">
+                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </a>
+
+            <!-- V4 -->
+            <a href="v4.html" class="version-card" style="animation-delay: 0.4s;">
+                <div class="version-card-content">
+                    <div class="card-badge alt">New</div>
+                    <div class="card-title">Variation 4</div>
+                    <p class="card-desc">A premium, expanded scrolling homepage with a 100vh hero section and dynamic Bento grid layouts.</p>
                 </div>
                 <div class="card-arrow">
                     <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>

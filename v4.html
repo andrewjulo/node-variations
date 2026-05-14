@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node Group - Variation 4</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon_io (2)/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon_io (2)/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon_io (2)/favicon-16x16.png">
+    <link rel="manifest" href="favicon_io (2)/site.webmanifest">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #05d985;
+            --text-dark: #1E293B;
+            --bg-light: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .hero-viewport-wrapper {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: var(--bg-light);
+            z-index: 2;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            width: 100%;
+        }
+
+        .top-section {
+            flex: 0 0 auto;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2vh 0;
+        }
+
+        .logo {
+            height: 50px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 16px;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            z-index: 60;
+        }
+        .menu-toggle svg {
+            width: 32px;
+            height: 32px;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1vh;
+            margin-bottom: 3vh;
+            gap: 40px;
+        }
+
+        .hero-left {
+            flex: 1.3;
+        }
+
+        .hero-left h1 {
+            font-size: clamp(3rem, 5.5vw, 6.5rem);
+            line-height: 1.05;
+            color: var(--primary);
+            font-weight: 500;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .hero-right p {
+            font-size: clamp(1rem, 1.2vw, 1.35rem);
+            font-weight: 500;
+            color: #172B4D;
+            line-height: 1.4;
+            max-width: 480px;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 32px;
+            border-radius: 40px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s ease, opacity 0.3s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Image Section */
+        .image-section {
+            flex: 1 1 auto;
+            min-height: 0;
+            position: relative;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 2vh;
+        }
+
+        .image-container-inner {
+            position: relative;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 60%);
+            z-index: 5;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+        }
+
+        .image-text {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 50px;
+            color: white;
+            z-index: 10;
+        }
+
+        .image-text h2 {
+            font-size: clamp(2rem, 3.5vw, 3.5rem);
+            line-height: 1.1;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Full Width Banner */
+        .banner {
+            position: absolute;
+            bottom: max(60px, 9vh);
+            left: 0;
+            width: 100vw;
+            background-color: var(--primary);
+            padding: 14px 0;
+            z-index: 20;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .banner-content {
+            --gap: 40px;
+            display: flex;
+            gap: var(--gap);
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            white-space: nowrap;
+            width: max-content;
+            animation: scroll 30s linear infinite;
+        }
+
+        .banner-content:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-50% - (var(--gap) / 2))); }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-viewport-wrapper {
+                height: auto;
+                min-height: 100vh;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            .hero-right {
+                align-items: center;
+            }
+            .hero-right p {
+                text-align: center;
+            }
+            .image-section {
+                height: 500px;
+                flex: none;
+                margin-top: 20px;
+            }
+            .banner-content {
+                --gap: 25px;
+                font-size: 13.5px;
+                padding: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 8vh;
+                left: 0;
+                width: 100vw;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 30px 0;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                z-index: 50;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .image-section {
+                height: 400px;
+            }
+            .image-text {
+                left: 30px;
+            }
+            .container {
+                padding: 0 20px;
+            }
+            .image-container-inner {
+                padding: 0 20px;
+            }
+            .banner {
+                bottom: 30px;
+            }
+        }
+                    /* PREMIUM DESIGN - NEW CSS */
+        .badge {
+            display: inline-block;
+            background-color: rgba(5, 217, 133, 0.1);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .badge-light {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--text-dark);
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        /* Stats & Transition */
+        .stats-section {
+            position: relative;
+            margin-top: 40px;
+            z-index: 100;
+            padding: 0 40px;
+        }
+        .stats-wrapper {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        .stat-item {
+            text-align: center;
+            border-right: 1px solid rgba(0,0,0,0.05);
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-item h2 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        .stat-item p {
+            font-weight: 600;
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        /* Clients Marquee Premium */
+        .clients-section {
+            padding: 80px 0;
+            background-color: #fafafa;
+            overflow: hidden;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .section-subtitle {
+            text-align: center;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #94a3b8;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+        .clients-marquee { display: flex; width: 100%; }
+        .clients-track {
+            --gap: 80px;
+            display: flex;
+            align-items: center;
+            gap: var(--gap);
+            width: max-content;
+            animation: scroll 40s linear infinite;
+        }
+        .client-logo {
+            width: 160px;
+            height: 60px;
+            object-fit: contain;
+            filter: grayscale(100%) opacity(0.4);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .client-logo:hover {
+            filter: grayscale(0%) opacity(1);
+            transform: scale(1.05);
+        }
+
+        /* Services Bento Grid (Dark Mode) */
+        .services-section {
+            background-color: #0f172a;
+            color: white;
+            padding: 120px 40px;
+            position: relative;
+        }
+        .services-section .section-header h2 { color: white; }
+        .services-section .section-header p {
+            color: #94a3b8;
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+            grid-auto-flow: dense;
+        }
+        .bento-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 30px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .bento-card:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(5, 217, 133, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(5, 217, 133, 0.1);
+        }
+        .bento-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .bento-card:hover::before { opacity: 1; }
+        .bento-card.large { grid-column: span 8; }
+        .bento-card.medium { grid-column: span 6; }
+        .bento-card.small { grid-column: span 4; }
+        .bento-icon {
+            width: 50px; height: 50px;
+            background: rgba(5,217,133,0.1);
+            color: var(--primary);
+            border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 25px;
+        }
+        .bento-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+        .bento-card p { color: #94a3b8; line-height: 1.6; flex-grow: 1; font-size: 1.1rem; }
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: color 0.3s ease;
+        }
+        .service-link:hover { color: var(--primary); }
+
+        /* Who We Are Overlap */
+        .who-section {
+            padding: 150px 40px;
+            background: var(--bg-light);
+            position: relative;
+            overflow: hidden;
+        }
+        .who-bg-text {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 30vw;
+            font-weight: 900;
+            color: rgba(0,0,0,0.02);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .who-container {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            position: relative;
+            z-index: 1;
+        }
+        .who-image-wrapper {
+            flex: 1;
+            position: relative;
+        }
+        .who-image-main {
+            width: 100%;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+        .who-badge {
+            position: absolute;
+            bottom: -30px; right: -30px;
+            background: var(--primary);
+            color: white;
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(5,217,133,0.3);
+            border: 10px solid var(--bg-light);
+        }
+        .who-badge span { font-size: 3rem; font-weight: 800; line-height: 1; }
+        .who-badge p { font-size: 0.9rem; font-weight: 600; text-transform: uppercase; margin-top: 5px; }
+        .who-content { flex: 1; padding-right: 40px; }
+        .who-content p {
+            font-size: 1.3rem;
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        /* Why Node Group (Glowing Cards) */
+        .why-section {
+            padding: 120px 40px;
+            background: #f8fafc;
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+        .why-card {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        .why-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+        }
+        .why-card::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; width: 150px; height: 150px;
+            background: radial-gradient(circle at top right, rgba(5,217,133,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .why-card h4 {
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+        .why-card p {
+            font-size: 1.1rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Blog Editorial */
+        .blog-section {
+            padding: 120px 40px;
+            background: white;
+        }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .blog-card {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            cursor: pointer;
+        }
+        .blog-image {
+            width: 100%;
+            height: 350px;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+        .blog-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .blog-card:hover .blog-image img { transform: scale(1.05); }
+        .blog-meta {
+            display: flex; gap: 15px; color: #94a3b8; font-size: 0.95rem; font-weight: 500;
+        }
+        .blog-cat { color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .blog-card h4 {
+            font-size: 1.6rem;
+            line-height: 1.4;
+            color: var(--text-dark);
+            transition: color 0.3s ease;
+        }
+        .blog-card:hover h4 { color: var(--primary); }
+
+        /* CTA Bottom */
+        .cta-bottom {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, #03b06b 100%);
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-bottom::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="none"/></svg>') repeat;
+            background-size: 500px 500px;
+            opacity: 0.5;
+        }
+        .cta-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+        .cta-content h2 { font-size: clamp(3rem, 5vw, 5rem); letter-spacing: -2px; margin-bottom: 20px; }
+        .cta-content p { font-size: 1.5rem; margin-bottom: 40px; font-weight: 500; opacity: 0.9; }
+
+        /* Footer */
+        footer {
+            background-color: #080f1e;
+            color: white;
+            padding: 100px 40px 40px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+        .footer-logo { height: 45px; margin-bottom: 25px; }
+        .footer-col h4 { font-size: 1.1rem; margin-bottom: 25px; color: white; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 15px; }
+        .footer-col ul a { color: #64748b; text-decoration: none; transition: color 0.3s ease; font-weight: 500; }
+        .footer-col ul a:hover { color: white; }
+        .footer-text { color: #64748b; line-height: 1.8; margin-bottom: 20px; font-size: 1.05rem; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #64748b;
+        }
+        .footer-bottom a { color: #64748b; text-decoration: none; margin-left: 20px; transition: color 0.3s; }
+        .footer-bottom a:hover { color: white; }
+
+        /* Media Queries Additional */
+        @media (max-width: 1200px) {
+            .bento-card.small, .bento-card.medium, .bento-card.large { grid-column: span 6; }
+        }
+        @media (max-width: 1024px) {
+            .stats-wrapper { grid-template-columns: repeat(2, 1fr); padding: 30px; }
+            .stat-item:nth-child(2) { border-right: none; }
+            .stat-item { padding: 20px 0; }
+            .who-container { flex-direction: column; gap: 40px; }
+            .who-content { padding-right: 0; }
+            .why-grid, .blog-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .stats-wrapper { grid-template-columns: 1fr; border-right: none; }
+            .stat-item { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.05); }
+            .stat-item:last-child { border-bottom: none; }
+            .bento-card.small, .bento-card.medium, .bento-card.large { grid-column: span 12; }
+            .why-grid, .blog-grid, .footer-grid { grid-template-columns: 1fr; }
+            .cta-content h2 { font-size: 2.5rem; }
+            .cta-buttons { flex-direction: column; }
+        }
+
+</style>
+</head>
+<body>
+
+    <div class="hero-viewport-wrapper">
+        <div class="top-section container">
+            <nav>
+            <img src="logo.png" alt="Node Group Logo" class="logo" onerror="this.src='../logo.png'">
+            <div class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Service</a></li>
+                <li><a href="#">Work</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-left">
+                <h1>Let's grow your<br>brand together!</h1>
+            </div>
+            <div class="hero-right">
+                <p>At Node Group, we specialize in providing our clients with result-oriented services and unique solutions, tailor-made to solve their business problems.</p>
+                <a href="#" class="btn">
+                    Explore Our Services 
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <section class="image-section">
+        <div class="image-container-inner">
+            <div class="image-wrapper">
+                <div class="image-overlay"></div>
+                <!-- Hero Image -->
+                <img src="v4-hero.png" alt="Smiling professional">
+                
+                <div class="image-text">
+                    <h2>Transform Brands into<br>Digital Success Stories</h2>
+                </div>
+            </div>
+        </div>
+        <div class="banner">
+            <div class="banner-content">
+                <span>Digital Marketing</span>
+                <span>PR Management</span>
+                <span>Capacity Building</span>
+                <span>Media Buying</span>
+                <span>Creative & Campaign Development</span>
+                <span>Strategy Development</span>
+                <span>Change Management & Communications</span>
+                <span>Business Advisory</span>
+                <span aria-hidden="true">Digital Marketing</span>
+                <span aria-hidden="true">PR Management</span>
+                <span aria-hidden="true">Capacity Building</span>
+                <span aria-hidden="true">Media Buying</span>
+                <span aria-hidden="true">Creative & Campaign Development</span>
+                <span aria-hidden="true">Strategy Development</span>
+                <span aria-hidden="true">Change Management & Communications</span>
+                <span aria-hidden="true">Business Advisory</span>
+            </div>
+        </div>
+    </section>
+    </div>
+
+        <!-- PREMIUM REDESIGN START -->
+    <div class="container">
+        <section class="stats-section">
+            <div class="stats-wrapper">
+                <div class="stat-item">
+                    <h2>10+</h2>
+                    <p>Years of Excellence</p>
+                </div>
+                <div class="stat-item">
+                    <h2>100+</h2>
+                    <p>Clients Served</p>
+                </div>
+                <div class="stat-item">
+                    <h2>5</h2>
+                    <p>Industry Awards</p>
+                </div>
+                <div class="stat-item">
+                    <h2>3</h2>
+                    <p>African Markets</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="clients-section">
+        <h3 class="section-subtitle">Trusted by Leading Organizations</h3>
+        <div class="clients-marquee">
+            <div class="clients-track">
+                <!-- Fix spaces in URLs by using %20 -->
+                <img src="clients/african%20tax%20administration%20forum.jpg" class="client-logo" alt="ATAF">
+                <img src="clients/bank%20of%20africa.jpg" class="client-logo" alt="Bank of Africa">
+                <img src="clients/bni.png" class="client-logo" alt="BNI">
+                <img src="clients/huawei.png" class="client-logo" alt="Huawei">
+                <img src="clients/interswitch.png" class="client-logo" alt="Interswitch">
+                <img src="clients/ug%20airlines.png" class="client-logo" alt="Uganda Airlines">
+                <img src="clients/uganda%20coffee%20development%20authority.png" class="client-logo" alt="UCDA">
+                <img src="clients/ura.png" class="client-logo" alt="URA">
+                <!-- Duplicates -->
+                <img aria-hidden="true" src="clients/african%20tax%20administration%20forum.jpg" class="client-logo" alt="">
+                <img aria-hidden="true" src="clients/bank%20of%20africa.jpg" class="client-logo" alt="">
+                <img aria-hidden="true" src="clients/bni.png" class="client-logo" alt="">
+                <img aria-hidden="true" src="clients/huawei.png" class="client-logo" alt="">
+                <img aria-hidden="true" src="clients/interswitch.png" class="client-logo" alt="">
+                <img aria-hidden="true" src="clients/ug%20airlines.png" class="client-logo" alt="">
+                <img aria-hidden="true" src="clients/uganda%20coffee%20development%20authority.png" class="client-logo" alt="">
+                <img aria-hidden="true" src="clients/ura.png" class="client-logo" alt="">
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge badge-light">Capabilities</span>
+                <h2>Strategic Solutions<br>for Modern Brands</h2>
+                <p>We provide a comprehensive suite of PR and marketing services tailored to the unique dynamics of the African market.</p>
+            </div>
+            
+            <div class="bento-grid">
+                <div class="bento-card large">
+                    <h3>Public Relations & Marketing</h3>
+                    <p>Strategic PR and marketing designed to enhance brand reputation, manage media relations, and build lasting awareness across target audiences.</p>
+                    <a href="#" class="service-link">Learn More &rarr;</a>
+                </div>
+                <div class="bento-card small">
+                    <h3>Digital Marketing</h3>
+                    <p>Data-driven digital strategies for maximum reach and measurable ROI.</p>
+                    <a href="#" class="service-link">Learn More &rarr;</a>
+                </div>
+                
+                <div class="bento-card medium">
+                    <h3>Content Creation</h3>
+                    <p>High-quality blogs, compelling videos, and interactive multimedia designed for deep engagement.</p>
+                    <a href="#" class="service-link">Learn More &rarr;</a>
+                </div>
+                <div class="bento-card medium">
+                    <h3>Digital Advertising</h3>
+                    <p>Precision-targeted advertising campaigns across major digital and social platforms.</p>
+                    <a href="#" class="service-link">Learn More &rarr;</a>
+                </div>
+
+                <div class="bento-card large">
+                    <h3>Influencer Marketing</h3>
+                    <p>Strategic identification, negotiation, and management of influencer partnerships that align perfectly with your brand's voice and goals.</p>
+                    <a href="#" class="service-link">Learn More &rarr;</a>
+                </div>
+                
+                <div class="bento-card small">
+                    <h3>Creative Campaigns</h3>
+                    <p>Award-winning creative development from initial concept to full execution.</p>
+                    <a href="#" class="service-link">Learn More &rarr;</a>
+                </div>
+                
+                <div class="bento-card small">
+                    <h3>Executive Search</h3>
+                    <p>Specialized recruitment for senior communication and marketing talent.</p>
+                    <a href="#" class="service-link">Learn More &rarr;</a>
+                </div>
+                <div class="bento-card small">
+                    <h3>Capacity Building</h3>
+                    <p>Professional training and development for marketing and leadership teams.</p>
+                    <a href="#" class="service-link">Learn More &rarr;</a>
+                </div>
+                
+                <div class="bento-card medium">
+                    <h3>Strategy Development</h3>
+                    <p>Deep, research-driven strategic planning and market analysis to guide your brand's next major move.</p>
+                    <a href="#" class="service-link">Learn More &rarr;</a>
+                </div>
+                
+                <div class="bento-card medium">
+                    <h3>Business Advisory</h3>
+                    <p>Expert consulting on market positioning, stakeholder engagement, and complex organizational communication.</p>
+                    <a href="#" class="service-link">Learn More &rarr;</a>
+                </div>
+                
+                <div class="bento-card large">
+                    <h3>Change Management</h3>
+                    <p>Comprehensive communication support to guide organizations through digital transformations, mergers, and strategic shifts smoothly.</p>
+                    <a href="#" class="service-link">Learn More &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="who-section">
+        <div class="who-bg-text">10 YEARS</div>
+        <div class="container who-container">
+            <div class="who-content">
+                <span class="badge">Who We Are</span>
+                <h2 class="section-header" style="font-size: clamp(2.5rem, 4vw, 3.5rem); margin-bottom: 30px; letter-spacing: -1px; line-height: 1.1;">Africa’s Trusted Partner in Strategic Communication</h2>
+                <p>For over a decade, Node Group Consult has operated at the forefront of PR and marketing in Africa. We merge deep local market intelligence with global best practices to deliver outstanding results.</p>
+                <p>Our philosophy is built on collaboration, absolute integrity, and professionalism, allowing us to forge lasting partnerships that drive real business growth.</p>
+                <a href="#" class="btn btn-outline" style="border: 2px solid var(--text-dark); color: var(--text-dark); padding: 14px 32px; font-weight: 600; border-radius: 40px; text-decoration: none; display: inline-block;">Learn More About Us</a>
+            </div>
+            <div class="who-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80" alt="Team Collaboration" class="who-image-main">
+                <div class="who-badge">
+                    <span>10+</span>
+                    <p>Years<br>Experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-section">
+        <div class="container">
+            <div class="section-header text-center" style="text-align: center; max-width: 700px; margin: 0 auto;">
+                <span class="badge">Why Node Group</span>
+                <h2>Your Competitive Advantage</h2>
+            </div>
+            
+            <div class="why-grid">
+                <div class="why-card">
+                    <h4>Proven Expertise</h4>
+                    <p>Decades of combined experience navigating and succeeding in the complex and diverse African market.</p>
+                </div>
+                <div class="why-card">
+                    <h4>Tailored Solutions</h4>
+                    <p>We reject cookie-cutter approaches. Every strategy is crafted specifically for your unique goals and challenges.</p>
+                </div>
+                <div class="why-card">
+                    <h4>Innovation & Creativity</h4>
+                    <p>Pushing boundaries to make your brand stand out in an ever-evolving, crowded digital landscape.</p>
+                </div>
+                <div class="why-card">
+                    <h4>Transparent Collaboration</h4>
+                    <p>We work seamlessly as an extension of your own team, maintaining open communication and complete trust.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="blog-section">
+        <div class="container">
+            <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end;">
+                <div>
+                    <span class="badge">Insights</span>
+                    <h2>Latest Articles</h2>
+                </div>
+                <a href="#" class="btn btn-outline" style="border: 1px solid #cbd5e1; color: var(--text-dark); padding: 12px 24px; border-radius: 40px; text-decoration: none; font-weight: 600;">View All Posts</a>
+            </div>
+            
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1531123897727-8f129e1bf98c?auto=format&fit=crop&w=600&q=80" alt="Blog 1">
+                    </div>
+                    <div class="blog-meta">
+                        <span class="blog-cat">Digital</span>
+                        <span>May 10, 2026</span>
+                    </div>
+                    <h4>Digital Marketing Strategies for Emerging African Markets</h4>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=600&q=80" alt="Blog 2">
+                    </div>
+                    <div class="blog-meta">
+                        <span class="blog-cat">Strategy</span>
+                        <span>May 05, 2026</span>
+                    </div>
+                    <h4>Measuring true PR ROI: A Comprehensive Agency Guide</h4>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=600&q=80" alt="Blog 3">
+                    </div>
+                    <div class="blog-meta">
+                        <span class="blog-cat">Advertising</span>
+                        <span>April 28, 2026</span>
+                    </div>
+                    <h4>Digital vs Traditional Billboard Advertising in East Africa</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-bottom">
+        <div class="container cta-content">
+            <h2>Ready to Build a Brand That Lasts?</h2>
+            <p>Let's discuss how Node Group can help achieve your strategic communication and marketing goals.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-white" style="background: white; color: var(--text-dark); padding: 16px 40px; border-radius: 40px; text-decoration: none; font-weight: 600; font-size: 1.1rem; display: inline-block;">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <img src="logo-white.png" alt="Node Group" class="footer-logo" onerror="this.src='../logo-white.png'">
+                <p class="footer-text">Award-winning PR & Marketing agency delivering strategic communication and brand growth across Africa.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Public Relations</a></li>
+                    <li><a href="#">Digital Marketing</a></li>
+                    <li><a href="#">Capacity Building</a></li>
+                    <li><a href="#">Media Buying</a></li>
+                    <li><a href="#">Strategy Development</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Team</a></li>
+                    <li><a href="#">Insights</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul class="footer-text">
+                    <li style="margin-bottom: 10px;">Plot 10, Kenneth Dale Lane, Opposite The Observer – Kamwokya, Kampala</li>
+                    <li style="margin-bottom: 10px;">info@nodegroupconsult.com</li>
+                    <li>+256 782 193612</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <div>© 2026 Node Group Consult. All rights reserved.</div>
+            <div>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
